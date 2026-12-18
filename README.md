@@ -1,59 +1,57 @@
-# ☕ Global Coffee Consumption & Health Analysis
-**Araştırma Yöntem ve Teknikleri – Dönem Projesi**
+# ☕ Günlük Kahve ve Kafein Tüketiminin Uyku Süresi ve Stres Düzeyi Üzerindeki Etkisi
 
-Bu depo, küresel ölçekte kahve ve kafein tüketim alışkanlıklarının uyku kalitesi, stres düzeyi ve temel sağlık göstergeleri üzerindeki etkilerini inceleyen araştırma projesinin dokümantasyonunu, veri analizi kodlarını ve bulgularını içermektedir.
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Pytest](https://img.shields.io/badge/Tests-5%20Passed-2EA44F?logo=pytest&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?logo=github-actions&logoColor=white)
+![LaTeX](https://img.shields.io/badge/Report-IEEE%20LaTeX-008080?logo=latex&logoColor=white)
 
----
+Bu depo, **Marmara Üniversitesi Teknik Bilimler Meslek Yüksekokulu – Bilgisayar Programcılığı** *Araştırma Yöntem ve Teknikleri* dersi final projesi kapsamında hazırlanmıştır.
 
-## 📌 Projenin Amacı ve Kapsamı
-Günümüzde kahve tüketimi günlük yaşamın ayrılmaz bir parçası haline gelmiştir. Bu çalışmanın amacı, açık kaynaklı **Global Coffee Health Dataset** verilerini kullanarak günlük kafein alımının bireylerin uyku düzeni, stres seviyesi ve fizyolojik sağlık parametreleri ile olan ilişkisini nicel veri analizi yöntemleriyle incelemek ve görselleştirmektir.
-
----
-
-## ❓ Araştırma Soruları
-
-### Araştırma Sorusu Adayları
-1. **Uyku ve Kafein Odağı:** Günlük kahve ve kafein tüketim miktarı, bireylerin uyku süresi ve uyku kalitesi düzeyini istatistiksel olarak anlamlı bir şekilde etkilemekte midir?
-2. **Stres ve Fizyolojik Sağlık Odağı:** Yüksek düzeyde kafein tüketimi ile algılanan stres seviyesi ve kalp atış hızı arasında pozitif yönlü bir ilişki bulunmakta mıdır?
-3. **Yaşam Tarzı Etkileşimi:** Yaş, fiziksel aktivite ve yaşam tarzı faktörleri dikkate alındığında, günlük kahve tüketimi genel sağlık göstergelerini yordamakta mıdır?
-
-### ✅ Kesinleşen Ana Araştırma Sorusu
-> *"Küresel ölçekte bireylerin günlük kahve/kafein tüketim miktarları ile uyku kalitesi, stres düzeyi ve temel kardiyovasküler sağlık göstergeleri arasında anlamlı bir ilişki var mıdır?"*
-
-### Hipotezler
-* **$H_0$ (Sıfır Hipotezi):** Günlük kahve/kafein tüketim miktarı ile bireylerin uyku kalitesi ve stres düzeyleri arasında istatistiksel olarak anlamlı bir ilişki yoktur.
-* **$H_1$ (Alternatif Hipotez):** Günlük kahve/kafein tüketim miktarı arttıkça uyku kalitesi anlamlı düzeyde düşmekte ve stres düzeyi artmaktadır.
+Proje; **10.000 gözlemden** oluşan Kaggle veri seti üzerinde nicel veri analizi, istatistiksel hipotez testleri (Pearson, Spearman, Kruskal-Wallis), **UML sistem modellemesi** ve **Pytest + GitHub Actions** tabanlı otomatik test (CI/CD) süreçlerini içerir.
 
 ---
 
-## 📊 Veri Seti Bilgileri
-* **Veri Seti Adı:** Global Coffee Health Dataset
-* **Kaynak:** [Kaggle - Global Coffee Health Dataset](https://www.kaggle.com/datasets/laksikatharmalingam/global-coffee-health-dataset)
-* **İncelenen Temel Değişkenler:**
-  * **Bağımsız Değişkenler:** Günlük kahve tüketimi, kafein miktarı (mg), yaş, cinsiyet, fiziksel aktivite düzeyi.
-  * **Bağımlı Değişkenler:** Uyku kalitesi, uyku süresi, stres seviyesi, kalp atış hızı / sağlık göstergeleri.
+## 🎯 Araştırma Hipotezleri ve Sonuç Özeti
+
+| Hipotez | İfade | Uygulanan Test | İstatistiksel Sonuç | Karar |
+|---|---|---|---|---|
+| **$H_1$** | Günlük kahve tüketimi arttıkça uyku süresi azalır. | Pearson & Spearman Korelasyonu | Negatif korelasyon ($p < 0.001$) | ✅ **Desteklendi** |
+| **$H_2$** | Stres düzeylerine göre günlük kafein alımı farklılık gösterir. | Kruskal-Wallis Testi | Gruplar arası anlamlı fark ($p < 0.001$) | ✅ **Desteklendi** |
 
 ---
 
-## 🛠️ Kullanılan Araçlar ve Teknolojiler
-* **Sürüm Kontrolü:** Git & GitHub
-* **Geliştirme Ortamı:** Visual Studio Code & Google Colab
-* **Programlama Dili & Kütüphaneler:** Python (`pandas`, `numpy`, `matplotlib`, `seaborn`, `scipy`)
-* **Kaynakça ve Raporlama:** Zotero, Overleaf (LaTeX), Microsoft Word
+## 📊 Veri Analizi ve Görselleştirme
+
+Korelasyon matrisi, kahve tüketimi–uyku süresi dağılımı ve stres düzeyine göre kafein tüketim kutu grafiği aşağıda sunulmuştur:
+
+<p align="center">
+  <img src="images/analiz_grafikleri.png" alt="Analiz Grafikleri" width="85%">
+</p>
 
 ---
 
-## 📁 Depo Yapısı
+## 📐 Sistem Tasarımı (UML Diyagramları)
+
+| Kullanım Senaryosu (Use Case) | Sınıf Diyagramı (Class) |
+| :---: | :---: |
+| <img src="images/use_case.png" alt="Use Case Diyagramı" width="100%"> | <img src="images/class.png" alt="Class Diyagramı" width="100%"> |
+
+### Aktivite Diyagramı (Activity)
+<p align="center">
+  <img src="images/activity.png" alt="Aktivite Diyagramı" width="55%">
+</p>
+
+---
+
+## 📂 Proje Klasör Yapısı
+
 ```text
-├── data/               # Veri seti açıklamaları ve örnek veri dosyaları
-├── notebooks/          # Google Colab / Jupyter Notebook veri analizi dosyaları (.ipynb)
-├── diagrams/           # Use Case, Class ve Activity diyagramları
-├── docs/               # Literatür taraması notları ve kaynakça (.bib)
-└── README.md           # Proje genel tanıtım ve araştırma dokümantasyonu
-
-
-## 👤 Projeyi Hazırlayan
-* **Ad Soyad:** Sefa Yıldırım
-* **Üniversite / Bölüm:** Marmara Üniversitesi – Bilgisayar Programcılığı
-* **Ders:** Araştırma Yöntem ve Teknikleri
-pytest -v
+├── .github/workflows/
+│   └── test.yml                  # GitHub Actions CI/CD iş akışı
+├── data/
+│   └── synthetic_coffee_health_10000.csv
+├── images/                       # Makale ve README görselleri (UML, grafikler, test çıktıları)
+├── tests/
+│   └── test_analiz.py            # 5 adet Pytest test senaryosu
+├── README.md
+└── requirements.txt
