@@ -67,7 +67,8 @@ Projenin mimarisi ve iş akışı üç UML diyagramı ile modellenmiştir:
 ![Use Case Diyagramı](images/use_case.png)
 
 ### Aktivite Diyagramı (Activity)
-![Aktivite Diyagramı](images/activity.png)
+<img src="images/activity.png" alt="Aktivite Diyagramı" width="50%">
+
 
 ### Sınıf Diyagramı (Class)
 ![Sınıf Diyagramı](images/class.png)
