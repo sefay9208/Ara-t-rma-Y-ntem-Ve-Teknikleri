@@ -36,3 +36,11 @@ def test_h2_stres_kafein_farki():
     h_stat, p = stats.kruskal(*gruplar)
     assert h_stat > 0
     assert p < 0.05, f"Gruplar arası anlamlı fark bulunamadı (p={p})"
+def test_sinir_deger_ve_eksik_veri():
+    """Sınır değer kontrolü: Uyku süresi ve kahve tüketimi geçerli aralıklarda olmalı."""
+    df = pd.read_csv(CSV_YOLU)
+    assert df["Sleep_Hours"].notna().all(), "Sleep_Hours sütununda eksik değer var!"
+    assert (df["Sleep_Hours"] > 0).all() and (df["Sleep_Hours"] <= 24).all(), (
+        "Sleep_Hours değerleri 0-24 saat aralığı dışında!"
+    )
+    assert (df["Coffee_Intake"] >= 0).all(), "Coffee_Intake negatif değer içeremez!"
